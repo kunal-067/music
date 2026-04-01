@@ -17,7 +17,7 @@ import { usePlayer } from "@/context/PlayerContext";
 // ── Put your YouTube Data API key here ────────
 // (only needed if you want to fetch video metadata;
 //  plain playback works without it)
-const YT_API_KEY = "YOUR_YOUTUBE_API_KEY_HERE";
+const YT_API_KEY = "AIzaSyA3q_nC59BVh9-ol_KU4t624pHT6w6dCrg";
 
 export default function YouTubeEmbed() {
   const {
@@ -38,6 +38,7 @@ export default function YouTubeEmbed() {
   const onReady = (event: YouTubeEvent) => {
     playerRef.current = event.target;
     playerRef.current.setVolume(volume);
+    playerRef.current.unMute();
     if (isPlaying) {
       playerRef.current.playVideo();
     }

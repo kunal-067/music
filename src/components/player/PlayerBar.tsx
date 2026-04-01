@@ -13,9 +13,9 @@ import {
   Volume2, VolumeX, ListMusic,
 } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
 import { usePlayer } from "@/context/PlayerContext";
-import QueueDrawer from "./QueueDrawer";
+import QueueDrawer from "../QueueDrawer";
 
 export default function PlayerBar() {
   const {

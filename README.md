@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎵 Sidhanshi Music
 
-## Getting Started
+A warm, personal music player app built with Next.js 14, Tailwind v4, and the YouTube IFrame API.
 
-First, run the development server:
+---
+
+## Setup
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Add your YouTube Data API key
+# Open: src/components/player/YouTubeEmbed.tsx
+# Find:  const YT_API_KEY = "YOUR_YOUTUBE_API_KEY_HERE"
+# Replace with your actual key from Google Cloud Console
+
+# 3. Update song YouTube IDs
+# Open: src/data/playlists.ts
+# Replace each track's `id` field with a real YouTube video ID
+# e.g.  id: "Umqb9KENgmk"  (the part after ?v= in the URL)
+
+# 4. Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## File Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── layout.tsx          ← Root layout, providers, fonts
+│   ├── page.tsx            ← Home page (all views here for now)
+│   └── globals.css         ← All styles
+│
+├── components/
+│   ├── player/
+│   │   ├── YouTubeEmbed.tsx  ← Hidden YT player
+│   │   ├── PlayerBar.tsx     ← Bottom sticky controls
+│   │   └── QueueDrawer.tsx   ← Slide-in queue panel
+│   ├── playlist/
+│   │   ├── PlaylistCard.tsx  ← Grid card
+│   │   └── PlaylistDetail.tsx← Track list view
+│   ├── track/
+│   │   └── TrackItem.tsx     ← Single song row
+│   └── ui/
+│       └── slider.tsx        ← shadcn Slider
+│
+├── context/
+│   └── PlayerContext.tsx   ← All player state + controls
+│
+├── data/
+│   └── playlists.ts        ← Your song data (edit this!)
+│
+├── lib/
+│   └── utils.ts            ← cn() helper
+│
+└── types/
+    └── index.ts            ← TypeScript interfaces
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## How to Add Songs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edit `src/data/playlists.ts`. Each track needs:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+{
+  id: "YOUTUBE_VIDEO_ID",   // e.g. "dQw4w9WgXcQ"
+  title: "Song Name",
+  artist: "Artist Name",
+  thumbnail: `https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/mqdefault.jpg`,
+  duration: "3:45",         // optional display string
+}
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made with ♡ for Sidhanshi

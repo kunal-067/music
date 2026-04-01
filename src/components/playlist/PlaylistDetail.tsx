@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────
 
 import { ArrowLeft, Play, Shuffle } from "lucide-react";
-import { Playlist } from "@/types";
+import { Playlist } from "@/types/index";
 import { usePlayer } from "@/context/PlayerContext";
 import TrackItem from "@/components/track/TrackItem";
 

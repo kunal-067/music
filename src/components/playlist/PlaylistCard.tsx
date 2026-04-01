@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────
 
 import { Play } from "lucide-react";
-import { Playlist } from "@/types";
+import { Playlist } from "@/types/index";
 import { usePlayer } from "@/context/PlayerContext";
 
 interface Props {
