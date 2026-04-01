@@ -14,7 +14,7 @@
 import { Track } from "@/types";
 
 // ── 👇 Put your YouTube Data API v3 key here ──
-export const YOUTUBE_API_KEY = "AIzaSyA3q_nC59BVh9-ol_KU4t624pHT6w6dCrg";
+export const YOUTUBE_API_KEY = process.env.API_KEY || "AIzaSyA3q_nC59BVh9-ol_KU4t624pHT6w6dCrg";
 
 // ── YouTube API base URL ───────────────────────
 const YT_BASE = "https://www.googleapis.com/youtube/v3";
