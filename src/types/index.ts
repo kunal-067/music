@@ -42,4 +42,8 @@ export interface PlayerContextType {
   clearQueue: () => void;
   setVolume: (v: number) => void;
   seekTo: (percent: number) => void;
+
+  playlists: Playlist[];
+  setPlaylists: ( playlist: Playlist[] ) => void;
+  addToPlaylist: ( trak:Track, playlistId:string) => void;
 }

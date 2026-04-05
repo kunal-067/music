@@ -40,7 +40,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
-      <body>
+      <body cz-shortcut-listen="true">
         <PlayerProvider>
           {/* Hidden YouTube player — always in DOM */}
           <YouTubeEmbed />

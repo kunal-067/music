@@ -106,6 +106,14 @@ export default function PlayerBar() {
             <button className="ctrl-btn" onClick={next} title="Next">
               <SkipForward size={18} />
             </button>
+
+            <button
+              className="ctrl-btn mb-queue-btn"
+              onClick={() => setQueueOpen(true)}
+              title="Queue"
+            >
+              <ListMusic size={17} />
+            </button>
           </div>
 
           {/* Progress bar */}

@@ -123,7 +123,7 @@ export default function YouTubeEmbed() {
           height: "200",
           width: "300",
           playerVars: {
-            autoplay: 1,              // start playing immediately
+            // autoplay: 1,              // start playing immediately
             controls: 0,              // hide YT controls (we have our own)
             disablekb: 1,
             modestbranding: 1,

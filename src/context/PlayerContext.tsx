@@ -6,21 +6,24 @@
 //  The YouTube player ref lives here so controls
 //  can call .playVideo(), .pauseVideo() etc.
 // ─────────────────────────────────────────────
-
+import { playlists as initialPlaylists } from "@/data/playlists";
 import React, {
   createContext,
   useContext,
   useRef,
   useState,
   useCallback,
+  useEffect,
 } from "react";
-import { Track, PlayerContextType } from "@/types";
+import { Track, PlayerContextType, Playlist } from "@/types";
+import { loadState, saveState } from "@/lib/presist";
 
 // ── Create context with a default of null ──────
 const PlayerContext = createContext<PlayerContextType | null>(null);
 
 // ── Provider ───────────────────────────────────
 export function PlayerProvider({ children }: { children: React.ReactNode }) {
+  const [playlists, setPlaylists] = useState<Playlist[]>([]);
   // Current song being played / paused
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -66,6 +69,9 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
         ...tracks.slice(startIndex + 1),
         ...tracks.slice(0, startIndex),
       ];
+      const nextTracks = tracks.slice(startIndex + 1);
+      const previousTracks = tracks.slice(0, startIndex);
+
       setCurrentTrack(first);
       setQueue(rest);
       setHistory([]);
@@ -166,6 +172,63 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     [duration]
   );
 
+  const addToPlaylist = (track: Track, playlistId: string) => {
+    
+    setPlaylists(prev => {
+      return prev.map(p => {
+        if (p.id == playlistId) {
+          p.tracks.push(track)
+          return p
+        } else {
+          return p
+        }
+      });
+
+    })
+  }
+
+  useEffect(() => {
+    if (playlists.length !== 0) {
+      localStorage.setItem("playlists", JSON.stringify(playlists))
+    }
+  }, [playlists])
+
+  // load presisted state on reload
+  useEffect(() => {
+    const pPlaylists = localStorage.getItem("playlists");
+    if (pPlaylists && JSON.parse(pPlaylists).length !== 0) {
+      setPlaylists(JSON.parse(pPlaylists))
+    } else {
+      setPlaylists(initialPlaylists);
+    }
+
+    const saved = loadState();
+    if (!saved) return;
+
+    setCurrentTrack(saved.currentTrack || null);
+    setQueue(saved.queue || []);
+    setHistory(saved.history || []);
+    // setIsPlaying(saved.isPlaying || false);
+    setVolumeState(saved.volume ?? 80);
+    setProgress(saved.progress || 0);
+    setDuration(saved.duration || 0);
+  }, []);
+
+  // save state on every change
+  useEffect(() => {
+    saveState({
+      currentTrack,
+      queue,
+      history,
+      isPlaying,
+      volume,
+      progress,
+      duration,
+    });
+  }, [currentTrack, queue, history, isPlaying, volume, progress, duration]);
+
+
+
   // ─────────────────────────────────────────────
   //  Value exposed to the entire app
   // ─────────────────────────────────────────────
@@ -196,6 +259,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     setProgress,
     setDuration,
     setIsPlaying,
+
+    playlists,
+    setPlaylists,
+    addToPlaylist
   };
 
   return (

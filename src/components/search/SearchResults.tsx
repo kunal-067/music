@@ -8,9 +8,30 @@
 //    • +      → add to queue
 // ─────────────────────────────────────────────
 
-import { Play, Plus, Music } from "lucide-react";
+import { Play, Plus, Music, Ellipsis } from "lucide-react";
 import { Track } from "@/types";
 import { usePlayer } from "@/context/PlayerContext";
+
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+// import { playlists } from "@/data/playlists";
 
 interface Props {
   results: Track[];
@@ -18,7 +39,7 @@ interface Props {
 }
 
 export default function SearchResults({ results, query }: Props) {
-  const { playTrack, playPlaylist, addToQueue, currentTrack, isPlaying } =
+  const { playlists, playTrack, playPlaylist, addToQueue, addToPlaylist, currentTrack, isPlaying } =
     usePlayer();
 
   if (results.length === 0) {
@@ -87,17 +108,57 @@ export default function SearchResults({ results, query }: Props) {
                 <span className="search-track-artist">{track.artist}</span>
               </div>
 
-              {/* Add to queue button */}
-              <button
-                className="search-track-queue-btn"
-                title="Add to queue"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  addToQueue(track);
-                }}
-              >
-                <Plus size={15} />
-              </button>
+              <div className="flex gap-2">
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button className="text-white bg-inherit"><Ellipsis /></Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="min-w-fit">
+                    <DropdownMenuGroup>
+
+                      <DropdownMenuItem>
+
+                        <Select onValueChange={e=>addToPlaylist(track, e)}>
+                          <SelectTrigger className="border-none" dir="ttb">
+                            <DropdownMenuShortcut>
+                              <Plus size={15} />
+                            </DropdownMenuShortcut>
+                            <SelectValue placeholder="Add to playlist" className=" border-none" />
+                            {/* Add to play list */}
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {
+                                playlists.map(p=>(
+                                  <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
+                                ))
+                              }
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem onClick={e => { e.stopPropagation(); addToQueue(track) }}>Add to queue</DropdownMenuItem>
+
+                    </DropdownMenuGroup>
+
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                <button
+                  className="search-track-queue-btn"
+                  title="Add to queue"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    addToQueue(track);
+                  }}
+                >
+                  <Plus size={15} />
+                </button>
+              </div>
+
             </div>
           );
         })}

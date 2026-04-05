@@ -11,21 +11,35 @@
 
 import { useState, useRef } from "react";
 import { Search, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface Props {
-  onSearch: (query: string) => void;
+  text?:string,
+  onSearch?: (query: string) => void;
   isLoading: boolean;
 }
 
-export default function SearchBar({ onSearch, isLoading }: Props) {
-  const [query, setQuery] = useState("");
+export default function SearchBar({ text, onSearch, isLoading }: Props) {
+  const route = useRouter();
+
+  const [query, setQuery] = useState(text || "");
   const inputRef = useRef<HTMLInputElement>(null);
+
+
+  const homeSearch = (query: string) => {
+    isLoading = true
+    route.push(`/find?text=${query}`)
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = query.trim();
     if (!trimmed) return;
-    onSearch(trimmed);
+    if (onSearch) {
+      onSearch(trimmed);
+    } else {
+      homeSearch(trimmed)
+    }
   };
 
   // Also search on Enter key inside the input
